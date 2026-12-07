@@ -133,6 +133,7 @@ pub fn sparkline_chart(
     height: f32,
     color: Color32,
     unit: &str,
+    empty_label: &str,
 ) {
     let desired = Vec2::new(ui.available_width(), height);
     let (rect, _) = ui.allocate_exact_size(desired, Sense::hover());
@@ -155,7 +156,7 @@ pub fn sparkline_chart(
         painter.text(
             rect.center(),
             egui::Align2::CENTER_CENTER,
-            "Đang thu thập dữ liệu...",
+            empty_label,
             egui::FontId::proportional(11.0),
             TEXT_MUTED,
         );

@@ -4,10 +4,13 @@ Phần mềm desktop nhẹ viết bằng **Rust** (`eframe` / `egui`) dành cho 
 
 ## Tính năng chính
 
+- **Đa ngôn ngữ (8 ngôn ngữ)**: Hỗ trợ chuyển đổi trực tiếp trên thanh tiêu đề và tự động ghi nhớ tuỳ chọn (`%APPDATA%\PC_Monitor\config.json`):
+  - Tiếng Việt (`VI`), English (`EN`), 简体中文 (`ZH`), 日本語 (`JA`), 한국어 (`KO`), Français (`FR`), Deutsch (`DE`), Español (`ES`).
+  - Tự động nạp font fallback CJK từ Windows (`Segoe UI`, `Microsoft YaHei`, `Yu Gothic`, `Malgun Gothic`).
 - **Tổng quan (Overview)**: Hiển thị nhanh thông tin máy, uptime, mức sử dụng CPU/RAM/GPU/ổ đĩa và biểu đồ lịch sử.
 - **Nhiệt độ & Nguồn điện (Thermal & Power)**: Thu thập cảm biến nhiệt độ, pin/nguồn điện qua Windows API và WMI.
-- **CPU & RAM**: Chi tiết mức sử dụng CPU theo nhân, bộ nhớ RAM đang dùng và khả dụng.
-- **GPU & Ổ đĩa**: Thông tin GPU (DXGI / native GPU probe) và trạng thái phân vùng/ổ đĩa.
+- **CPU & RAM**: Chi tiết mức sử dụng CPU theo nhân, bộ nhớ RAM đang dùng, khả dụng và thông tin từng thanh DIMM.
+- **GPU & Ổ đĩa**: Thông tin GPU (DXGI / NVML) và trạng thái ổ đĩa vật lý / phân vùng logic.
 - **Tiến trình (Processes)**: Theo dõi danh sách tiến trình, hỗ trợ sắp xếp theo CPU hoặc RAM.
 - **Xuất báo cáo JSON**:
   - Trực tiếp từ giao diện ứng dụng (`pc_monitor_report_<timestamp>.json`).

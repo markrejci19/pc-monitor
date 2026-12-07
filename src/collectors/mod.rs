@@ -415,15 +415,15 @@ impl HardwareCollector {
             });
 
         let status_text = if !has_battery {
-            "Nguồn trực tiếp AC (PC để bàn)".to_string()
+            "Direct AC Power (Desktop PC)".to_string()
         } else if charging {
-            "Đang cắm sạc (Nạp pin)".to_string()
+            "Plugged in (Charging)".to_string()
         } else if discharging {
-            "Đang dùng pin (Xả pin)".to_string()
+            "On Battery (Discharging)".to_string()
         } else if ac_online {
-            "Đang cắm sạc (Pin đầy / Duy trì)".to_string()
+            "Plugged in (Full / Trickle)".to_string()
         } else {
-            "Không xác định".to_string()
+            "Unknown".to_string()
         };
 
         let battery_temp_c = native_pwr.battery_temp_c.or(dyn_wmi.battery_wmi_temp_c);
@@ -458,12 +458,12 @@ impl HardwareCollector {
         // Aggregate all thermal sensors + track min/max
         let mut raw_thermals: Vec<(String, String, f32)> = dyn_wmi.thermal_zones;
         if let Some(bt) = battery_temp_c {
-            raw_thermals.push(("Pin (Battery)".into(), "Battery IOCTL".into(), bt));
+            raw_thermals.push(("Battery".into(), "Battery IOCTL".into(), bt));
         }
         for d in &disks_physical {
             if let Some(dt) = d.temperature_c {
                 raw_thermals.push((
-                    format!("Ổ đĩa {}", d.model),
+                    format!("Disk {}", d.model),
                     "SMART".into(),
                     dt,
                 ));

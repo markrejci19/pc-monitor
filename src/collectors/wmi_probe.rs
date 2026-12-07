@@ -213,7 +213,7 @@ pub fn query_static_hardware(conns: &WmiConnections) -> StaticHardwareWmi {
         out.dimms.push(DimmInfo {
             slot: v_str(&r, "DeviceLocator"),
             manufacturer: if mfg.is_empty() {
-                "Không rõ".into()
+                "Unknown".into()
             } else {
                 mfg
             },
@@ -248,7 +248,7 @@ pub fn query_static_hardware(conns: &WmiConnections) -> StaticHardwareWmi {
             3 => "HDD",
             4 => "SSD",
             5 => "SCM",
-            _ => "Không rõ",
+            _ => "Unknown",
         }
         .to_string();
         let bus = match v_u64(&r, "BusType").unwrap_or(0) {
@@ -263,10 +263,10 @@ pub fn query_static_hardware(conns: &WmiConnections) -> StaticHardwareWmi {
         }
         .to_string();
         let health = match v_u64(&r, "HealthStatus").unwrap_or(99) {
-            0 => "Tốt (Healthy)",
-            1 => "Cảnh báo (Warning)",
-            2 => "Lỗi (Unhealthy)",
-            _ => "Không rõ",
+            0 => "Healthy",
+            1 => "Warning",
+            2 => "Unhealthy",
+            _ => "Unknown",
         }
         .to_string();
         msft_by_name.insert(fname, (media, bus, health));
@@ -286,7 +286,7 @@ pub fn query_static_hardware(conns: &WmiConnections) -> StaticHardwareWmi {
             .cloned()
             .unwrap_or_else(|| {
                 (
-                    "Ổ đĩa".to_string(),
+                    "Disk".to_string(),
                     iface.clone(),
                     if status.is_empty() {
                         "OK".to_string()
@@ -340,7 +340,7 @@ pub fn query_dynamic_wmi(conns: &WmiConnections, poll_smart: bool) -> DynamicWmi
                 let clean = if name.is_empty() {
                     "Thermal Zone".to_string()
                 } else {
-                    format!("Bo mạch / CPU ({})", name)
+                    format!("Board / CPU ({})", name)
                 };
                 out.thermal_zones.push((clean, "ACPI Thermal".into(), c));
             }

@@ -1,6 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod collectors;
+mod i18n;
 mod model;
 mod ui;
 
@@ -25,20 +26,21 @@ fn main() -> eframe::Result<()> {
         return Ok(());
     }
 
+    let initial_lang = i18n::Language::load_saved();
     let state = TelemetryState::new();
     spawn_collector_thread(state.clone());
 
     let native_options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("PC Monitor — Nhiệt độ, Nguồn điện & Tài nguyên hệ thống")
-            .with_inner_size([1120.0, 760.0])
-            .with_min_inner_size([720.0, 520.0]),
+            .with_title(initial_lang.strings().window_title)
+            .with_inner_size([1140.0, 760.0])
+            .with_min_inner_size([740.0, 520.0]),
         ..Default::default()
     };
 
     eframe::run_native(
         "PC Monitor",
         native_options,
-        Box::new(move |cc| Ok(Box::new(ui::MonitorApp::new(cc, state)))),
+        Box::new(move |cc| Ok(Box::new(ui::MonitorApp::new(cc, state, initial_lang)))),
     )
 }
