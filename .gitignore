@@ -1,0 +1,17 @@
+# Rust build output
+/target/
+**/*.rs.bk
+*.pdb
+
+# Compiled binaries
+*.exe
+
+# Exported diagnostic reports
+pc_monitor_report_*.json
+snapshot.json
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
